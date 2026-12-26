@@ -1,6 +1,6 @@
 // ============================================================
 // L01 — Dart พื้นฐาน (ITE-439 สัปดาห์ที่ 1)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: ภานุวัฒน์ สุ่มมาตร์  รหัสนักศึกษา: 2413111168
 // ============================================================
 //
 // วิธีทำ
@@ -33,7 +33,9 @@ void main() {
   print(nicknameLength('Mint')); // ควรได้ 4
 
   print('--- ข้อ 5 (Stretch) ---');
-  print(topThreeExpensive(products)); // ควรได้ [แล็ปท็อป, จอมอนิเตอร์, คีย์บอร์ด]
+  print(
+    topThreeExpensive(products),
+  ); // ควรได้ [แล็ปท็อป, จอมอนิเตอร์, คีย์บอร์ด]
 }
 
 // ------------------------------------------------------------
@@ -45,7 +47,8 @@ void main() {
 // ------------------------------------------------------------
 String bmi(double weight, double height) {
   // TODO: เขียนโค้ดตรงนี้
-  return '';
+  double bmi = weight / (height * height);
+  return bmi.toStringAsFixed(2);
 }
 
 // ------------------------------------------------------------
@@ -60,17 +63,21 @@ String bmi(double weight, double height) {
 // ------------------------------------------------------------
 String average(List<int> numbers) {
   // TODO
-  return '';
+  double sum = numbers.reduce((a, b) => a + b).toDouble();
+  double avg = sum / numbers.length;
+  return avg.toStringAsFixed(2);
 }
 
 int highest(List<int> numbers) {
   // TODO
-  return 0;
+  final maxValue = numbers.reduce((a, b) => a > b ? a : b);
+  return maxValue;
 }
 
 int lowest(List<int> numbers) {
   // TODO
-  return 0;
+  final minValue = numbers.reduce((a, b) => a < b ? a : b);
+  return minValue;
 }
 
 // ------------------------------------------------------------
@@ -92,7 +99,11 @@ const List<Map<String, dynamic>> students = [
 
 List<String> topStudentNames(List<Map<String, dynamic>> list) {
   // TODO
-  return [];
+  final topStudents = students
+      .where((ts) => (ts['score'] as int) >= 80)
+      .map((ts) => ts['name'] as String)
+      .toList();
+  return topStudents;
 }
 
 // ------------------------------------------------------------
@@ -109,7 +120,7 @@ List<String> topStudentNames(List<Map<String, dynamic>> list) {
 // ------------------------------------------------------------
 int nicknameLength(String? nickname) {
   // TODO
-  return 0;
+  return nickname?.length ?? 0;
 }
 
 // ------------------------------------------------------------
